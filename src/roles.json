@@ -1,0 +1,38 @@
+{
+	"light": {
+		"editor": "gray-100",
+		"chrome": "gray-97",
+		"hover": "gray-95",
+		"message": "gray-91",
+		"picked": "gray-94",
+		"line": "gray-91",
+		"heading": "gray-23",
+		"text": "gray-32",
+		"quiet": "gray-48",
+		"faint": "gray-50",
+		"gutter": "gray-56",
+		"guide-active": "gray-77",
+		"level-1": "gray-87",
+		"level-2": "gray-77",
+		"level-3": "gray-65",
+		"level-4": "gray-54"
+	},
+	"dark": {
+		"editor": "gray-20",
+		"chrome": "gray-23",
+		"hover": "gray-25",
+		"message": "gray-28",
+		"picked": "gray-28",
+		"line": "gray-28",
+		"heading": "gray-97",
+		"text": "gray-87",
+		"quiet": "gray-77",
+		"faint": "gray-71",
+		"gutter": "gray-65",
+		"guide-active": "gray-48",
+		"level-1": "gray-38",
+		"level-2": "gray-48",
+		"level-3": "gray-60",
+		"level-4": "gray-71"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"name": "knurl-pi",
+	"version": "1.0.0",
+	"description": "Mid-century modernism for the working desk. Four themes for pi, each in light and dark.",
+	"license": "MIT",
+	"homepage": "https://knurl-theme.github.io/#pi",
+	"repository": "github:knurl-theme/pi",
+	"keywords": ["pi-package", "pi-theme", "theme", "knurl"],
+	"pi": {
+		"themes": ["./themes/*.json"]
+	}
+}

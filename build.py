@@ -9,9 +9,8 @@ ROOT = Path(__file__).parent
 MESSAGES = ("userMessageBg", "customMessageBg")
 TOOLS = ("toolPendingBg", "toolSuccessBg", "toolErrorBg")
 SYNTAX = ("Comment", "Keyword", "Function", "Variable", "String", "Number", "Type", "Operator", "Punctuation")
-MARKDOWN = ("mdHeading", "mdLink", "mdLinkUrl", "mdCode", "mdCodeBlock")
-MARKS = ("mdQuote", "mdListBullet", "mdCodeBlockBorder")
-SIGNALS = ("success", "error", "warning", "toolDiffAdded", "toolDiffRemoved", "bashMode")
+MARKDOWN = ("mdHeading", "mdLink", "mdLinkUrl", "mdCode", "mdCodeBlock", "mdCodeBlockBorder", "mdQuote", "mdListBullet")
+SIGNALS = ("success", "error", "warning", "toolDiffAdded", "toolDiffRemoved")
 
 # The text pi draws on each background, and the least WCAG contrast it must keep there. "" is the page.
 READABLE = [
@@ -20,17 +19,13 @@ READABLE = [
     (("customMessageText",), ("customMessageBg",), 7),
     (("toolTitle",), TOOLS, 7),
     (("accent", "muted", "dim"), ("", "selectedBg", "customMessageBg", *TOOLS), 4.5),
-    (("thinkingText", "borderAccent"), ("",), 4.5),
+    (("thinkingText", "borderAccent", "bashMode"), ("",), 4.5),
     (("customMessageLabel",), ("customMessageBg",), 4.5),
     (("toolOutput", "toolDiffContext"), ("", *TOOLS), 4.5),
     (MARKDOWN, ("", *MESSAGES), 4.5),
-    (MARKS, ("", "customMessageBg"), 4.5),
-    (MARKS, ("userMessageBg",), 4),
     (tuple(f"syntax{token}" for token in SYNTAX), ("", *MESSAGES, *TOOLS), 4.5),
     (("searchMatchText",), ("searchMatchBg",), 4.5),
-    (SIGNALS, ("",), 4.5),
-    # The signal colors mark whole lines rather than tokens in code, so they may go a little lower on a panel.
-    (SIGNALS, TOOLS, 3.9),
+    (SIGNALS, ("", *TOOLS), 4.5),
 ]
 
 
@@ -66,7 +61,10 @@ def variants():
             colors |= {name: color["hex"] for name, color in shades.items()}
             colors |= {name: color[mode]["hex"] for name, color in palette["signal"].items()}
             colors["highlight"] = palette["highlight"][mode]["hex"]
-            colors |= {role: colors[value] for role, value in roles[mode].items()}
+            # A role names a color, with its opacity after a slash if it has one.
+            for role, value in roles[mode].items():
+                color, _, opacity = value.partition("/")
+                colors[role] = colors[color] + opacity
             yield f"knurl-{accent}-{mode}", mode, colors
 
 
@@ -74,10 +72,10 @@ def fill(template, colors):
     """The template with its colors, each made opaque over the page: pi has no transparency."""
 
     def opaque(match):
-        channels = blend(colors[match[1]] + (match[2] or ""), blend(colors["editor"], [0, 0, 0]))
+        channels = blend(colors[match[1]], blend(colors["editor"], [0, 0, 0]))
         return "#" + "".join(f"{round(channel * 255):02x}" for channel in channels)
 
-    return re.sub(r"\{([a-z0-9-]+)\}([0-9a-f]{2})?", opaque, template)
+    return re.sub(r"\{([a-z0-9-]+)\}", opaque, template)
 
 
 template = (ROOT / "src/theme.json").read_text()
